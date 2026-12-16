@@ -1,369 +1,457 @@
 
 "use strict";
 
-/* =====================================
-   NEETU'S LITTLE UNIVERSE
-   PORTFOLIO INTERACTIONS
-===================================== */
+/* ======================================
+   NEETU'S DIGITAL UNIVERSE
+====================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+const GITHUB_USERNAME = "neetunawani11";
 
-  /* CURRENT YEAR */
+/* ======================================
+   1. ANIMATED STARFIELD
+====================================== */
 
-  const year = document.getElementById("year");
+const canvas = document.getElementById("starfield");
+const ctx = canvas?.getContext("2d");
 
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
-
-  /* MOBILE NAVIGATION */
-
-  const mobileToggle = document.getElementById("mobileToggle");
-  const mobileNav = document.getElementById("mobileNav");
-
-  function closeMobileMenu() {
-    if (!mobileToggle || !mobileNav) return;
-
-    mobileNav.classList.remove("open");
-    mobileToggle.setAttribute("aria-expanded", "false");
-    mobileToggle.setAttribute("aria-label", "Open navigation");
-    mobileToggle.textContent = "☰";
-  }
-
-  if (mobileToggle && mobileNav) {
-    mobileToggle.addEventListener("click", () => {
-      const isOpen = mobileNav.classList.toggle("open");
-
-      mobileToggle.setAttribute("aria-expanded", String(isOpen));
-      mobileToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
-
-      mobileToggle.textContent = isOpen ? "✕" : "☰";
-    });
-
-    mobileNav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", closeMobileMenu);
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeMobileMenu();
-    });
-  }
-
-  /* SCROLL PROGRESS */
-
-  const scrollProgress = document.getElementById("scrollProgress");
-
-  function updateScrollProgress() {
-    if (!scrollProgress) return;
-
-    const pageHeight =
-      document.documentElement.scrollHeight -
-      window.innerHeight;
-
-    const progress = pageHeight > 0
-      ? (window.scrollY / pageHeight) * 100
-      : 0;
-
-    scrollProgress.style.width =
-      `${Math.min(100, Math.max(0, progress))}%`;
-  }
-
-  window.addEventListener("scroll", updateScrollProgress, {
-    passive: true
-  });
-
-  updateScrollProgress();
-
-  /* REVEAL ON SCROLL */
-
-  const reducedMotion = window.matchMedia(
+const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
-  );
+);
 
-  const revealElements = document.querySelectorAll(".reveal");
+let stars = [];
+let width = 0;
+let height = 0;
+let animationFrame;
 
-  if (
-    "IntersectionObserver" in window &&
-    !reducedMotion.matches
-  ) {
-    const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            currentObserver.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -25px 0px"
-      }
-    );
+function resizeCanvas() {
+    if (!canvas || !ctx) return;
 
-    revealElements.forEach(element => observer.observe(element));
-  } else {
-    revealElements.forEach(element => {
-      element.classList.add("visible");
-    });
-  }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  /* INTERACTIVE COMPASS */
+    width = window.innerWidth;
+    height = window.innerHeight;
 
-  const compass = document.querySelector(".compass");
-  const compassNeedle = document.getElementById("compassNeedle");
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
 
-  if (compass && compassNeedle && !reducedMotion.matches) {
-    const targets = compass.querySelectorAll(".compass-target");
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
 
-    const angles = {
-      "target-top": 0,
-      "target-right": 90,
-      "target-bottom": 180,
-      "target-left": -90
-    };
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    targets.forEach(target => {
-      target.addEventListener("mouseenter", () => {
-        for (const className in angles) {
-          if (target.classList.contains(className)) {
-            compassNeedle.style.transform =
-              `rotate(${angles[className]}deg)`;
-            break;
-          }
+    createStars();
+}
+
+function createStars() {
+    const count = width < 600 ? 45 : 100;
+
+    stars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.8 + 0.4,
+        opacity: Math.random() * 0.5 + 0.15,
+        speed: Math.random() * 0.15 + 0.03,
+        phase: Math.random() * Math.PI * 2
+    }));
+}
+
+function animateStars(time = 0) {
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, width, height);
+
+    stars.forEach(star => {
+        const flicker = reducedMotion.matches
+            ? star.opacity
+            : star.opacity *
+              (0.7 + Math.sin(time * 0.001 + star.phase) * 0.3);
+
+        ctx.beginPath();
+
+        ctx.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = `rgba(120, 110, 190, ${flicker})`;
+
+        ctx.fill();
+
+        if (!reducedMotion.matches) {
+            star.y -= star.speed;
+
+            if (star.y < 0) {
+                star.y = height;
+                star.x = Math.random() * width;
+            }
         }
-      });
     });
 
-    compass.addEventListener("mouseleave", () => {
-      compassNeedle.style.transform = "rotate(-30deg)";
-    });
-  }
-
-  /* MINI TERMINAL */
-
-  const terminalOutput = document.getElementById("terminalOutput");
-
-  const terminalCommands = {
-    whoami: [
-      "Name: Neetu Nawani",
-      "Role: Python & Backend Developer",
-      "Mission: Keep learning. Keep building."
-    ],
-    skills: [
-      "Loading skills...",
-      "Python | SQL | FastAPI | Git",
-      "RAG | Ollama | Testing",
-      "Status: Always improving."
-    ],
-    motivation: [
-      "Here's a thought:",
-      "Every developer was once a beginner.",
-      "Small progress is still progress."
-    ]
-  };
-
-  const commandButtons = document.querySelectorAll(".command-button");
-
-  commandButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      if (!terminalOutput) return;
-
-      const command = button.dataset.command;
-      const lines = terminalCommands[command];
-
-      if (!lines) return;
-
-      terminalOutput.replaceChildren();
-
-      const commandLine = document.createElement("p");
-      commandLine.textContent = `$ ${command}`;
-      terminalOutput.appendChild(commandLine);
-
-      lines.forEach(line => {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = line;
-        terminalOutput.appendChild(paragraph);
-      });
-    });
-  });
-
-  /* FORTUNE GENERATOR */
-
-  const fortuneButton = document.getElementById("fortuneButton");
-  const fortuneText = document.getElementById("fortuneText");
-
-  const fortunes = [
-    "The bug is temporary. The learning stays.",
-    "Your next big idea might start with a tiny script.",
-    "Build something small. Make it better tomorrow.",
-    "It's not magic. It's debugging and a little patience.",
-    "The best way to learn how things work? Build one.",
-    "A failed test is useful information in disguise.",
-    "Stay curious. That is your best developer tool.",
-    "Every good project starts with an interesting question."
-  ];
-
-  let previousFortune = -1;
-
-  if (fortuneButton && fortuneText) {
-    fortuneButton.addEventListener("click", () => {
-      let index;
-
-      do {
-        index = Math.floor(Math.random() * fortunes.length);
-      } while (
-        fortunes.length > 1 &&
-        index === previousFortune
-      );
-
-      previousFortune = index;
-      fortuneText.textContent = fortunes[index];
-    });
-  }
-
-  /* CUSTOM STEERING WHEEL CURSOR */
-
-  const finePointer = window.matchMedia(
-    "(hover: hover) and (pointer: fine)"
-  );
-
-  const cursor = document.getElementById("custom-cursor");
-
-  if (
-    !cursor ||
-    !finePointer.matches ||
-    reducedMotion.matches
-  ) {
-    return;
-  }
-
-  const wheel = cursor.querySelector(".cursor-wheel");
-
-  if (!wheel) return;
-
-  document.documentElement.classList.add(
-    "custom-cursor-enabled"
-  );
-
-  let targetX = -100;
-  let targetY = -100;
-
-  let currentX = -100;
-  let currentY = -100;
-
-  let previousX = null;
-  let previousY = null;
-
-  let rotation = 0;
-  let initialized = false;
-  let animationFrameId = null;
-
-  function handlePointerMove(event) {
-    if (event.pointerType !== "mouse") return;
-
-    targetX = event.clientX;
-    targetY = event.clientY;
-
-    if (!initialized) {
-      currentX = targetX;
-      currentY = targetY;
-      previousX = targetX;
-      previousY = targetY;
-      initialized = true;
+    if (!reducedMotion.matches) {
+        animationFrame = requestAnimationFrame(animateStars);
     }
+}
 
-    cursor.classList.add("visible");
+function restartStarfield() {
+    cancelAnimationFrame(animationFrame);
+    resizeCanvas();
+    animateStars();
+}
 
-    const dx = targetX - previousX;
-    const dy = targetY - previousY;
+if (canvas && ctx) {
+    restartStarfield();
 
-    const movement = Math.hypot(dx, dy);
+    window.addEventListener("resize", restartStarfield);
 
-    if (movement > 0) {
-      const direction = dx >= 0 ? 1 : -1;
-
-      rotation += direction * Math.min(movement * 0.8, 20);
-    }
-
-    previousX = targetX;
-    previousY = targetY;
-
-    const interactive = event.target instanceof Element
-      ? event.target.closest(
-          "a, button, input, textarea, select, .project-card, .compass-target"
-        )
-      : null;
-
-    cursor.classList.toggle(
-      "is-hovering",
-      Boolean(interactive)
+    reducedMotion.addEventListener(
+        "change",
+        restartStarfield
     );
-  }
+}
 
-  document.addEventListener(
-    "pointermove",
-    handlePointerMove,
-    { passive: true }
-  );
+/* ======================================
+   2. INTERACTIVE PLANETS
+====================================== */
 
-  function animateCursor() {
-    if (initialized) {
-      currentX += (targetX - currentX) * 0.24;
-      currentY += (targetY - currentY) * 0.24;
+const universe = document.querySelector(".universe");
 
-      cursor.style.transform =
-        `translate3d(${currentX - 23}px, ${currentY - 23}px, 0)`;
+if (universe) {
+    universe.addEventListener("pointermove", event => {
+        if (reducedMotion.matches) return;
+        if (event.pointerType !== "mouse") return;
 
-      wheel.style.transform = `rotate(${rotation}deg)`;
+        const rect = universe.getBoundingClientRect();
+
+        const x = (
+            (event.clientX - rect.left) / rect.width - 0.5
+        ) * 2;
+
+        const y = (
+            (event.clientY - rect.top) / rect.height - 0.5
+        ) * 2;
+
+        universe.style.transform = `
+            perspective(1000px)
+            rotateY(${x * 7}deg)
+            rotateX(${-y * 7}deg)
+        `;
+    });
+
+    universe.addEventListener("pointerleave", () => {
+        universe.style.transform = `
+            perspective(1000px)
+            rotateY(0deg)
+            rotateX(0deg)
+        `;
+    });
+}
+
+/* ======================================
+   3. DYNAMIC GITHUB PROJECTS
+====================================== */
+
+const projectsContainer = document.getElementById(
+    "projects-container"
+);
+
+async function loadProjects() {
+    if (!projectsContainer) return;
+
+    try {
+        const response = await fetch(
+            `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`
+        );
+
+        if (!response.ok) {
+            throw new Error("GitHub request failed");
+        }
+
+        const repositories = await response.json();
+
+        const projects = repositories.filter(repo =>
+            !repo.fork &&
+            !repo.archived &&
+            repo.name !== `${GITHUB_USERNAME}.github.io`
+        );
+
+        projectsContainer.replaceChildren();
+
+        if (projects.length === 0) {
+            const message = document.createElement("p");
+            message.textContent = "New projects are coming soon.";
+            projectsContainer.appendChild(message);
+            return;
+        }
+
+        projects.slice(0, 9).forEach((repo, index) => {
+            const card = createProjectCard(repo, index);
+            projectsContainer.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("GitHub error:", error);
+
+        projectsContainer.replaceChildren();
+
+        const message = document.createElement("p");
+
+        message.textContent =
+            "Projects are temporarily unavailable. ";
+
+        const link = document.createElement("a");
+
+        link.href = `https://github.com/${GITHUB_USERNAME}`;
+        link.textContent = "Explore my GitHub profile.";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        message.appendChild(link);
+        projectsContainer.appendChild(message);
     }
+}
 
-    animationFrameId = requestAnimationFrame(animateCursor);
-  }
+function createProjectCard(repo, index) {
+    const colors = [
+        "#dcd6ff",
+        "#cce8fb",
+        "#c9efdf",
+        "#f0d8ee",
+        "#e9ddfa"
+    ];
 
-  animateCursor();
+    const card = document.createElement("article");
 
-  document.addEventListener("pointerdown", event => {
-    if (event.pointerType === "mouse") {
-      cursor.classList.add("is-clicking");
+    card.className = "project-card";
+
+    const planet = document.createElement("div");
+
+    planet.className = "project-planet";
+
+    planet.style.background = `
+        radial-gradient(
+            circle at 30% 25%,
+            #ffffff,
+            ${colors[index % colors.length]}
+        )
+    `;
+
+    planet.textContent = String(index + 1).padStart(2, "0");
+
+    const title = document.createElement("h3");
+
+    title.textContent = repo.name
+        .replace(/[-_]/g, " ");
+
+    const description = document.createElement("p");
+
+    description.textContent =
+        repo.description || "Explore the source code and documentation.";
+
+    const meta = document.createElement("div");
+
+    meta.className = "project-meta";
+
+    meta.textContent = [
+        repo.language || "Project",
+        `★ ${repo.stargazers_count || 0}`,
+        `Forks: ${repo.forks_count || 0}`
+    ].join(" · ");
+
+    const link = document.createElement("a");
+
+    link.href = repo.html_url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    link.textContent = "Explore Project ↗";
+
+    card.append(
+        planet,
+        title,
+        description,
+        meta,
+        link
+    );
+
+    return card;
+}
+
+loadProjects();
+
+/* ======================================
+   4. UNIVERSE GUIDE — CHATBOT
+   Local demonstration version
+====================================== */
+
+const chatToggle = document.getElementById("chat-toggle");
+const chatWindow = document.getElementById("chat-window");
+const closeChat = document.getElementById("close-chat");
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+const chatMessages = document.getElementById("chat-messages");
+
+function openChat() {
+    if (!chatWindow) return;
+
+    chatWindow.hidden = false;
+
+    chatToggle?.setAttribute("aria-expanded", "true");
+
+    chatInput?.focus();
+}
+
+function hideChat() {
+    if (!chatWindow) return;
+
+    chatWindow.hidden = true;
+
+    chatToggle?.setAttribute("aria-expanded", "false");
+
+    chatToggle?.focus();
+}
+
+chatToggle?.addEventListener("click", () => {
+    if (chatWindow?.hidden) {
+        openChat();
+    } else {
+        hideChat();
     }
-  });
-
-  document.addEventListener("pointerup", () => {
-    cursor.classList.remove("is-clicking");
-  });
-
-  document.addEventListener("pointercancel", () => {
-    cursor.classList.remove("is-clicking");
-  });
-
-  document.addEventListener("mouseout", event => {
-    if (!event.relatedTarget) {
-      cursor.classList.remove("visible");
-      cursor.classList.remove("is-hovering");
-      cursor.classList.remove("is-clicking");
-      initialized = false;
-      previousX = null;
-      previousY = null;
-    }
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      cursor.classList.remove("visible");
-      cursor.classList.remove("is-clicking");
-      initialized = false;
-      previousX = null;
-      previousY = null;
-    }
-  });
-
-  window.addEventListener("pagehide", () => {
-    if (animationFrameId !== null) {
-      cancelAnimationFrame(animationFrameId);
-    }
-  });
 });
+
+closeChat?.addEventListener("click", hideChat);
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && chatWindow && !chatWindow.hidden) {
+        hideChat();
+    }
+});
+
+function addMessage(text, sender) {
+    if (!chatMessages) return;
+
+    const message = document.createElement("p");
+
+    message.className =
+        sender === "user"
+            ? "user-message"
+            : "bot-message";
+
+    message.textContent = text;
+
+    chatMessages.appendChild(message);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return message;
+}
+
+function getLocalResponse(question) {
+    const text = question.toLowerCase();
+
+    if (/\b(project|projects|portfolio|built)\b/.test(text)) {
+        return "Neetu is working on projects involving Python, FastAPI, financial APIs, RAG applications and data structures. Explore the Project Planets section to see her public GitHub repositories.";
+    }
+
+    if (/\b(skill|skills|python|technology|technical|sql)\b/.test(text)) {
+        return "Neetu is developing skills in Python, SQL, FastAPI, REST APIs, Git and AI integration.";
+    }
+
+    if (/\b(education|mba|degree|study)\b/.test(text)) {
+        return "Neetu's educational background is in MBA studies with a focus on Finance and Marketing.";
+    }
+
+    if (/\b(github|repository|repositories)\b/.test(text)) {
+        return "You can explore Neetu's public repositories at github.com/neetunawani11.";
+    }
+
+    if (/\b(contact|hire|email|connect)\b/.test(text)) {
+        return "You can connect with Neetu through the GitHub profile linked in the Transmission Portal.";
+    }
+
+    if (/\b(ai|rag|llm|artificial intelligence)\b/.test(text)) {
+        return "Neetu is exploring AI application development, retrieval-augmented generation and LLM integration.";
+    }
+
+    if (/\b(hello|hi|hey)\b/.test(text)) {
+        return "Hello, explorer! What would you like to discover about Neetu?";
+    }
+
+    if (/\b(about|neetu|background|experience)\b/.test(text)) {
+        return "Neetu combines a business and finance background with an interest in software development and artificial intelligence.";
+    }
+
+    return "I'm currently a demonstration assistant. Try asking about Neetu's projects, skills, education or GitHub profile.";
+}
+
+chatForm?.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!chatInput) return;
+
+    const question = chatInput.value.trim();
+
+    if (!question) return;
+
+    addMessage(question, "user");
+
+    chatInput.value = "";
+
+    const typing = addMessage("Thinking...", "bot");
+
+    setTimeout(() => {
+        typing?.remove();
+
+        addMessage(
+            getLocalResponse(question),
+            "bot"
+        );
+    }, 500);
+});
+
+/* ======================================
+   5. ACTIVE NAVIGATION
+====================================== */
+
+const sections = document.querySelectorAll("main section[id]");
+
+const navigationLinks = document.querySelectorAll(
+    '.navbar nav a[href^="#"]'
+);
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+
+                navigationLinks.forEach(link => {
+                    const active =
+                        link.getAttribute("href") ===
+                        `#${entry.target.id}`;
+
+                    link.classList.toggle("active", active);
+
+                    if (active) {
+                        link.setAttribute(
+                            "aria-current",
+                            "location"
+                        );
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+                });
+            });
+        },
+        {
+            rootMargin: "-20% 0px -40% 0px",
+            threshold: 0
+        }
+    );
+
+    sections.forEach(section => observer.observe(section));
+}
+
+console.log("Neetu's Digital Universe is ready.");

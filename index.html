@@ -1,410 +1,282 @@
-
-<!DOCTYPE html>
+<?!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f1e7">
-  <meta name="description" content="Neetu Nawani — a curious Python developer exploring backend APIs, SQL and AI through real projects.">
-  <title>Neetu Nawani — A Developer's Little Universe</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,50,1;9..144,600,50,1;9..144,700,50,1&display=swap" rel="stylesheet">
+    <meta name="description"
+        content="Explore Neetu Nawani's Digital Universe. Python, APIs, SQL, AI and creative software projects.">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta name="theme-color" content="#F8F7FF">
+
+    <title>Neetu Nawani | The Digital Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- FLOATING NAVIGATION -->
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Neetu Nawani home">
-      <span class="brand-icon">n<span>✳</span></span>
-      <span>neetu's universe</span>
-    </a>
+    <!-- Animated Background -->
+    <canvas id="starfield" aria-hidden="true"></canvas>
 
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#work">the work</a>
-      <a href="#about">the human</a>
-      <a href="#playground">the playground</a>
-      <a href="#contact" class="nav-pill">say hello <span>↗</span></a>
-    </nav>
+    <!-- Navigation -->
+    <header class="navbar">
 
-    <button class="mobile-toggle" id="mobileToggle"
-      aria-expanded="false" aria-controls="mobileNav"
-      aria-label="Open navigation">☰</button>
-
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-      <a href="#work">the work</a>
-      <a href="#about">the human</a>
-      <a href="#playground">the playground</a>
-      <a href="#contact">say hello ↗</a>
-    </nav>
-  </header>
-
-  <main id="main">
-
-    <!-- INTRODUCTION / LANDSCAPE -->
-    <section class="hero" id="home">
-      <div class="hero-grain"></div>
-      <div class="hero-content">
-        <span class="eyebrow"><span class="small-star">✳</span> A LITTLE CORNER OF THE INTERNET</span>
-
-        <h1>
-          Hi, I'm <em>Neetu</em><span class="hello-dot">.</span>
-        </h1>
-
-        <p class="hero-intro">
-          Part developer, part problem solver,<br>
-          full-time curious human.
-        </p>
-
-        <p class="hero-caption">
-          I make things with <strong>Python, APIs and AI</strong>.<br>
-          Some work beautifully. Some teach me a lot. All are part of the journey.
-        </p>
-
-        <a class="discover-link" href="#work">
-          <span class="discover-icon">↓</span>
-          <span>come explore my world</span>
+        <a href="#home" class="logo">
+            ✳ neetu.universe
         </a>
-      </div>
 
-      <div class="hero-world" aria-hidden="true">
-        <div class="sun"></div>
-        <div class="sun-ring"></div>
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
 
-        <div class="cloud cloud-one">
-          <span></span><span></span><span></span>
-        </div>
-        <div class="cloud cloud-two">
-          <span></span><span></span><span></span>
-        </div>
-        <div class="cloud cloud-three">
-          <span></span><span></span><span></span>
-        </div>
+        <a class="github-link"
+           href="https://github.com/neetunawani11"
+           target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+        </a>
 
-        <div class="landscape landscape-back"></div>
-        <div class="landscape landscape-mid"></div>
+    </header>
 
-        <div class="scene-bubble bubble-left">
-          <span>✳</span> debugging reality
-        </div>
-        <div class="scene-bubble bubble-right">
-          building little things <span>↗</span>
-        </div>
+    <main>
 
-        <div class="illustrated-workspace">
-          <div class="workspace-top">
-            <span class="window-dots">
-              <i></i><i></i><i></i>
-            </span>
-            <span>neetu / currently-building.py</span>
-          </div>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
 
-          <div class="workspace-code">
-            <div><span class="code-purple">from</span> curiosity <span class="code-purple">import</span> ideas</div>
-            <div><span class="code-purple">from</span> practice <span class="code-purple">import</span> progress</div>
-            <div class="code-space"></div>
-            <div><span class="code-purple">def</span> <span class="code-blue">build_future</span>():</div>
-            <div class="indent"><span class="code-orange">learn</span>()</div>
-            <div class="indent"><span class="code-orange">build</span>()</div>
-            <div class="indent"><span class="code-orange">repeat</span>() <span class="code-comment"># always</span></div>
-            <div class="code-space"></div>
-            <div class="code-green">✓ curiosity is running...</div>
-          </div>
-        </div>
+            <div class="hero-content">
 
-        <div class="landscape landscape-front"></div>
+                <span class="eyebrow">
+                    ✦ WELCOME TO MY DIGITAL UNIVERSE
+                </span>
 
-        <span class="plant plant-one">✳</span>
-        <span class="plant plant-two">✻</span>
-        <span class="plant plant-three">✳</span>
-      </div>
+                <h1>
+                    Hi, I'm
+                    <span>Neetu Nawani.</span>
+                </h1>
 
-      <div class="hero-bottom-strip">
-        <span>BASED IN INDIA <span class="decorative">✳</span> BUILDING EVERYWHERE</span>
-        <span>SCROLL TO WANDER ↓</span>
-      </div>
-    </section>
+                <h2>
+                    Developer. AI Explorer.
+                    Creative Problem Solver.
+                </h2>
 
-    <!-- LITTLE INTRODUCING NOTE -->
-    <section class="intro-note section-pad">
-      <div class="section-container intro-note-grid reveal">
-        <div class="note-sticker">
-          <span>100%</span>
-          <small>curiosity<br>powered</small>
-          <i>✳</i>
-        </div>
-        <div>
-          <div class="kicker">A SMALL INTRODUCTION</div>
-          <h2>I like the messy middle between <em>"what if"</em> and <em>"it works!"</em></h2>
-          <p>
-            I'm exploring the world of software development, turning questions into
-            code and code into something useful. I like projects that make me think,
-            break things, fix them, and learn something unexpected along the way.
-          </p>
-        </div>
-      </div>
-    </section>
+                <p>
+                    Exploring the space between business,
+                    technology and artificial intelligence.
+                    Building meaningful projects, one idea
+                    at a time.
+                </p>
 
-    <!-- COMPASS -->
-    <section class="compass-section" aria-label="Explore portfolio">
-      <div class="section-container compass-layout">
-        <div class="compass-copy reveal">
-          <span class="kicker">YOUR MAP STARTS HERE</span>
-          <h2>Choose a<br><em>direction.</em></h2>
-          <p>There's more than one way to get to know someone. Pick a path and see where it takes you.</p>
-        </div>
+                <div class="hero-buttons">
 
-        <div class="compass" aria-label="Portfolio sections">
-          <div class="compass-rim"></div>
-          <div class="compass-lines"></div>
-          <span class="compass-label north">N</span>
-          <span class="compass-label south">S</span>
-          <span class="compass-label east">E</span>
-          <span class="compass-label west">W</span>
+                    <a href="#projects" class="primary-btn">
+                        Explore My Universe ↗
+                    </a>
 
-          <a href="#work" class="compass-target target-top"><span>01</span> WORK ↗</a>
-          <a href="#about" class="compass-target target-right"><span>02</span> HUMAN ↗</a>
-          <a href="#playground" class="compass-target target-bottom"><span>03</span> PLAY ↗</a>
-          <a href="#contact" class="compass-target target-left"><span>04</span> HELLO ↗</a>
+                    <a href="#about" class="secondary-btn">
+                        Discover My Story
+                    </a>
 
-          <div class="compass-needle" id="compassNeedle">
-            <div class="needle-north"></div>
-            <div class="needle-south"></div>
-          </div>
-          <div class="compass-pin">✳</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SELECTED WORK -->
-    <section class="work-section section-pad" id="work">
-      <div class="section-container">
-        <div class="section-head reveal">
-          <div>
-            <span class="kicker">01 / THINGS I'VE MADE</span>
-            <h2>Some little<br><em>big ideas.</em></h2>
-          </div>
-          <p>Code experiments, backend projects and things I've built to understand how technology works.</p>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card project-rag reveal">
-            <div class="project-art art-rag">
-              <span class="project-art-label">PROJECT 001 / AI & PYTHON</span>
-              <div class="rag-illustration">
-                <div class="rag-document doc-one">TXT<span>≡</span></div>
-                <div class="rag-document doc-two">PDF<span>≡</span></div>
-                <div class="rag-center">AI<span>✳</span></div>
-                <div class="rag-result">answer found! <b>✓</b></div>
-                <div class="rag-path path-one"></div>
-                <div class="rag-path path-two"></div>
-              </div>
-              <span class="art-corner">✷</span>
-            </div>
-            <div class="project-details">
-              <div class="project-meta"><span>01</span><span>PYTHON / OLLAMA / RAG</span></div>
-              <h3>Local RAG &<br>LLM Evaluation</h3>
-              <p>A document question-answering experiment using local language models, retrieval and citation evaluation.</p>
-              <a href="https://github.com/neetunawani11/local-rag-and-llm-evaluation"
-                target="_blank" rel="noopener noreferrer"
-                class="project-link">explore the project <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project-card project-api reveal">
-            <div class="project-art art-api">
-              <span class="project-art-label">PROJECT 002 / OPEN SOURCE</span>
-              <div class="api-illustration">
-                <div class="api-window">
-                  <div class="api-window-bar"><i></i><i></i><i></i><span>check_data.py</span></div>
-                  <div class="api-window-body">
-                    <div><b>def</b> validate(record):</div>
-                    <div>&nbsp;&nbsp;<em>if</em> valid(record):</div>
-                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<strong>return True</strong></div>
-                    <div>&nbsp;&nbsp;<strong>return False</strong></div>
-                  </div>
                 </div>
-                <div class="api-status">✓ validation complete</div>
-              </div>
-              <span class="art-corner">✽</span>
-            </div>
-            <div class="project-details">
-              <div class="project-meta"><span>02</span><span>PYTHON / GITHUB / VALIDATION</span></div>
-              <h3>Junior Developer<br>Opportunities</h3>
-              <p>Open-source work involving Python validation logic for a developer opportunities repository.</p>
-              <a href="https://github.com/neetunawani11/junior-dev-opportunities-india"
-                target="_blank" rel="noopener noreferrer"
-                class="project-link">explore the project <span>↗</span></a>
-            </div>
-          </article>
 
-          <article class="project-card project-sql reveal">
-            <div class="project-art art-sql">
-              <span class="project-art-label">PROJECT 003 / BACKEND LEARNING</span>
-              <div class="sql-illustration">
-                <div class="sql-database"><span></span><span></span><span></span></div>
-                <div class="sql-query">SELECT * FROM ideas<br>WHERE status = 'building';</div>
-                <div class="sql-star">✷</div>
-              </div>
             </div>
-            <div class="project-details">
-              <div class="project-meta"><span>03</span><span>SQL / FASTAPI / BACKEND</span></div>
-              <h3>Backend &<br>SQL Experiments</h3>
-              <p>A growing collection of API and database learning projects built to practise real backend concepts.</p>
-              <a href="https://github.com/neetunawani11?tab=repositories"
-                target="_blank" rel="noopener noreferrer"
-                class="project-link">explore repositories <span>↗</span></a>
-            </div>
-          </article>
 
-          <article class="project-card project-python reveal">
-            <div class="project-art art-python">
-              <span class="project-art-label">PROJECT 004 / PYTHON TESTING</span>
-              <div class="python-illustration">
-                <div class="python-badge">.py<span>✳</span></div>
-                <div class="test-chip chip-a">12.5 ✓</div>
-                <div class="test-chip chip-b">500.0 ✓</div>
-                <div class="test-chip chip-c">0.0 ✓</div>
-              </div>
+            <!-- Interactive Solar System -->
+            <div class="universe">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+
+                <div class="central-planet">
+                    <span>NN.</span>
+                </div>
+
+                <a href="#skills" class="planet python">
+                    Python
+                </a>
+
+                <a href="#skills" class="planet ai">
+                    AI
+                </a>
+
+                <a href="#skills" class="planet sql">
+                    SQL
+                </a>
+
+                <a href="#projects" class="planet api">
+                    APIs
+                </a>
+
+                <span class="floating-star star-one">✦</span>
+                <span class="floating-star star-two">✧</span>
+                <span class="floating-star star-three">✦</span>
+
             </div>
-            <div class="project-details">
-              <div class="project-meta"><span>04</span><span>PYTHON / PYTEST / CLEANING</span></div>
-              <h3>Device Log<br>Summarizer</h3>
-              <p>Practice in processing sensor data, cleaning inputs and testing Python functions against expected outputs.</p>
-              <a href="https://github.com/neetunawani11?tab=repositories"
-                target="_blank" rel="noopener noreferrer"
-                class="project-link">see my Python work <span>↗</span></a>
+
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+
+            <span class="section-label">01 / THE CORE</span>
+
+            <h2>The Human Behind the Universe.</h2>
+
+            <p>
+                I'm Neetu Nawani, exploring software
+                development through Python, backend APIs,
+                databases and artificial intelligence.
+            </p>
+
+            <p>
+                My background in business and finance
+                inspires me to build technology that solves
+                meaningful real-world problems.
+            </p>
+
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section" id="skills">
+
+            <span class="section-label">
+                02 / SKILL CONSTELLATIONS
+            </span>
+
+            <h2>My Technical Universe.</h2>
+
+            <div class="skills-grid">
+
+                <article class="glass-card">
+                    <h3>Backend Galaxy</h3>
+                    <p>Python · FastAPI · REST APIs</p>
+                </article>
+
+                <article class="glass-card">
+                    <h3>Database Galaxy</h3>
+                    <p>SQL · PostgreSQL</p>
+                </article>
+
+                <article class="glass-card">
+                    <h3>AI Galaxy</h3>
+                    <p>LLMs · RAG · AI Integration</p>
+                </article>
+
+                <article class="glass-card">
+                    <h3>Developer Tools</h3>
+                    <p>Git · GitHub · VS Code</p>
+                </article>
+
             </div>
-          </article>
+
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section" id="projects">
+
+            <span class="section-label">
+                03 / PROJECT PLANETS
+            </span>
+
+            <h2>Things I've Built.</h2>
+
+            <div id="projects-container"
+                 class="projects-grid"
+                 aria-live="polite">
+
+                <p>Loading projects from GitHub...</p>
+
+            </div>
+
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+
+            <span class="section-label">
+                04 / TRANSMISSION PORTAL
+            </span>
+
+            <h2>Let's Connect.</h2>
+
+            <p>
+                Have an interesting idea, opportunity
+                or project? Let's connect.
+            </p>
+
+            <a class="primary-btn"
+               href="https://github.com/neetunawani11"
+               target="_blank" rel="noopener noreferrer">
+                Connect on GitHub ↗
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- AI Chatbot -->
+    <button id="chat-toggle"
+            class="chat-toggle"
+            aria-controls="chat-window"
+            aria-expanded="false">
+
+        ✦ Ask Neetu AI
+
+    </button>
+
+    <section id="chat-window"
+             class="chat-window"
+             aria-label="Portfolio assistant"
+             hidden>
+
+        <div class="chat-header">
+
+            <div>
+                <h3>Universe Guide</h3>
+                <small>Portfolio assistant · Demo</small>
+            </div>
+
+            <button id="close-chat"
+                    aria-label="Close chatbot">×</button>
+
         </div>
 
-        <a class="all-work-link" href="https://github.com/neetunawani11?tab=repositories"
-          target="_blank" rel="noopener noreferrer">more experiments live on GitHub <span>↗</span></a>
-      </div>
+        <div id="chat-messages"
+             class="chat-messages"
+             role="log" aria-live="polite">
+
+            <p class="bot-message">
+                Hello, explorer! Welcome to Neetu's
+                Digital Universe.
+            </p>
+
+        </div>
+
+        <form id="chat-form">
+
+            <input type="text"
+                   id="chat-input"
+                   aria-label="Your message"
+                   placeholder="Ask me something..."
+                   required>
+
+            <button type="submit">➤</button>
+
+        </form>
+
     </section>
 
-    <!-- HUMAN -->
-    <section class="about-section section-pad" id="about">
-      <div class="section-container about-layout">
-        <div class="about-illustration reveal">
-          <div class="about-paper">
-            <span class="paper-tape"></span>
-            <div class="doodle-avatar">
-              <div class="avatar-head"><span>•‿•</span></div>
-              <div class="avatar-body"></div>
-              <div class="avatar-laptop">&lt;/&gt;</div>
-            </div>
-            <div class="paper-caption">a human behind the code ♡</div>
-          </div>
-          <span class="about-sticker sticker-left">✳<br><small>keep<br>learning</small></span>
-          <span class="about-sticker sticker-right">hello<br>world!</span>
-        </div>
+    <footer>
+        <p>
+            Designed and developed by Neetu Nawani.
+        </p>
+        <p>Built with code and curiosity. ✦</p>
+    </footer>
 
-        <div class="about-text reveal">
-          <span class="kicker">02 / THE HUMAN</span>
-          <h2>Not just<br><em>the code.</em></h2>
-          <p>Hi again! I'm Neetu. My journey brings together business, e-commerce and a growing love for software development.</p>
-          <p>These days I'm spending my time exploring Python, SQL, APIs and AI integration. I like figuring out why things break almost as much as I like making them work.</p>
-          <p>Outside of individual projects, I'm interested in how software can solve useful, everyday problems for real people.</p>
-          <div class="about-tags">
-            <span>☕ curious</span>
-            <span>⌘ problem solver</span>
-            <span>✳ always learning</span>
-            <span>♡ detail obsessed</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLAYGROUND -->
-    <section class="playground-section section-pad" id="playground">
-      <div class="section-container">
-        <div class="section-head reveal">
-          <div>
-            <span class="kicker">03 / THE PLAYGROUND</span>
-            <h2>Serious about code.<br><em>Not about being boring.</em></h2>
-          </div>
-          <p>A tiny interactive corner. Because portfolios should be fun to explore, too.</p>
-        </div>
-
-        <div class="play-grid">
-          <div class="play-card terminal-play reveal">
-            <div class="play-card-top"><span>✳ LITTLE TERMINAL</span><span>INTERACTIVE</span></div>
-            <div class="mini-terminal">
-              <div class="mini-terminal-top"><i></i><i></i><i></i> neetu@universe:~</div>
-              <div class="mini-terminal-output" id="terminalOutput" aria-live="polite">
-                <p>Welcome to Neetu's little universe.</p>
-                <p>Try one of the commands below!</p>
-              </div>
-              <div class="terminal-actions">
-                <button class="command-button" data-command="whoami">whoami</button>
-                <button class="command-button" data-command="skills">skills</button>
-                <button class="command-button" data-command="motivation">motivation</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="play-card fortune-play reveal">
-            <div class="play-card-top"><span>✳ DAILY DEBUG FORTUNE</span><span>CLICK TO PLAY</span></div>
-            <div class="fortune-body">
-              <div class="fortune-symbol">✦</div>
-              <p id="fortuneText" aria-live="polite">A tiny reminder for your developer journey awaits.</p>
-              <button id="fortuneButton" class="fortune-button">give me a thought ↗</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="stack-strip reveal">
-          <span>TOOLBOX OF THE MOMENT</span>
-          <div>
-            <span>PYTHON</span><span>SQL</span><span>FASTAPI</span>
-            <span>GIT</span><span>GITHUB</span><span>OLLAMA</span><span>PYTEST</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact-section" id="contact">
-      <div class="section-container contact-inner reveal">
-        <span class="kicker">04 / ONE LAST STOP</span>
-        <span class="contact-doodle">✳</span>
-        <h2>Good things start<br>with a little <em>hello.</em></h2>
-        <p>Want to talk about code, collaborate on a project, or share something interesting? I'd love to connect.</p>
-
-        <a class="contact-button" href="https://github.com/neetunawani11"
-          target="_blank" rel="noopener noreferrer">find me on GitHub <span>↗</span></a>
-
-        <div class="contact-decoration" aria-hidden="true">
-          <span>✽</span><span>✳</span><span>✻</span>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <span>© <span id="year"></span> NEETU NAWANI</span>
-    <span>MADE WITH CURIOSITY & A LITTLE CHAOS ✳</span>
-    <a href="#home">BACK TO THE TOP ↑</a>
-  </footer>
-
-  <!-- STEERING WHEEL CURSOR -->
-  <div id="custom-cursor" aria-hidden="true">
-    <div class="cursor-glow"></div>
-    <div class="cursor-wheel">
-      <div class="wheel-inner-ring"></div>
-      <span class="wheel-spoke spoke-one"></span>
-      <span class="wheel-spoke spoke-two"></span>
-      <span class="wheel-spoke spoke-three"></span>
-    </div>
-  </div>
 </body>
 </html>
